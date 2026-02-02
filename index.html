@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starbucks BI Dashboard - Fiscal 2025</title>
+    <style>
+        :root {
+            --sb-green: #006241;
+            --sb-light-green: #d4e9e2;
+            --sb-gold: #cba258;
+            --sb-white: #ffffff;
+            --sb-black: #000000;
+            --sb-gray: #f2f0eb;
+        }
+
+        body {
+            font-family: 'SoDo Sans', Helvetica, Arial, sans-serif;
+            background-color: var(--sb-gray);
+            margin: 0;
+            padding: 20px;
+            color: var(--sb-black);
+        }
+
+        .dashboard-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--sb-white);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--sb-green);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--sb-green);
+            margin: 0;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        select {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid var(--sb-green);
+            background-color: var(--sb-white);
+            cursor: pointer;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .metric-card {
+            background-color: var(--sb-light-green);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 5px solid var(--sb-green);
+            transition: transform 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .metric-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--sb-green);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 900;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <header>
+        <h1>Starbucks Financial Highlights</h1>
+        <div class="controls">
+            <select id="yearSelect" onchange="updateDashboard()">
+                <option value="2025">Fiscal Year 2025</option>
+                <option value="2024">Fiscal Year 2024</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="metrics-grid">
+        <div class="metric-card">
+            <div class="metric-title">Total Net Revenues</div>
+            <div class="metric-value" id="rev-val">$37.2B</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-title">Operating Income</div>
+            <div class="metric-value" id="oi-val">$2.9B</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-title">Net Earnings (SBUX)</div>
+            <div class="metric-value" id="ne-val">$1.86B</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-title">Earnings Per Share (Diluted)</div>
+            <div class="metric-value" id="eps-val">$1.63</div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        *Figures based on Starbucks Corp. Fiscal 2025 Annual Report (Form 10-K). Operating income for 2025 reflects $892M in restructuring costs.
+    </div>
+</div>
+
+<script>
+    // Data sourced from Fiscal 2025 Annual Report (Page 29 & 43)
+    const data = {
+        "2025": {
+            revenue: "$37.2B",
+            opIncome: "$2.9B",
+            netEarnings: "$1.86B",
+            eps: "$1.63"
+        },
+        "2024": {
+            revenue: "$36.2B",
+            opIncome: "$5.4B",
+            netEarnings: "$3.76B",
+            eps: "$3.31"
+        }
+    };
+
+    function updateDashboard() {
+        const year = document.getElementById('yearSelect').value;
+        const yearData = data[year];
+
+        document.getElementById('rev-val').innerText = yearData.revenue;
+        document.getElementById('oi-val').innerText = yearData.opIncome;
+        document.getElementById('ne-val').innerText = yearData.netEarnings;
+        document.getElementById('eps-val').innerText = yearData.eps;
+
+        // Change card colors slightly for different years to show background change capability
+        const cards = document.querySelectorAll('.metric-card');
+        cards.forEach(card => {
+            card.style.backgroundColor = year === "2025" ? "#d4e9e2" : "#f2f0eb";
+        });
+    }
+</script>
+
+</body>
+</html>
